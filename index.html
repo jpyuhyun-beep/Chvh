@@ -24,7 +24,7 @@ main{max-width:1030px;margin:0 auto;padding:24px 22px max(24px,env(safe-area-ins
 /* End-of-round rule selector */
 .rule-overlay{position:fixed;inset:0;z-index:10;background:#081513e8;display:grid;place-items:center;padding:12px;overflow:auto;overscroll-behavior:contain;backdrop-filter:blur(6px)}
 .rule-overlay[hidden]{display:none}.rule-card{max-width:430px;width:100%;max-height:calc(100dvh - 24px);overflow:auto;position:relative;text-align:center;padding:24px 22px 19px;border-radius:24px;border:1px solid #bda16f;background:radial-gradient(ellipse at 50% 0,#405a43,#1c3028 70%);box-shadow:0 24px 70px #0009}
-.rule-card h2{color:#ffe6ad;font-size:25px;line-height:1.25;margin:0 0 5px}.rule-card>p{margin:0;color:#ced9c4;font-size:14px;line-height:1.45}.wheel-stage{width:min(100%,290px,46dvh);aspect-ratio:1;position:relative;margin:17px auto 13px;padding:8px;border-radius:50%;background:linear-gradient(135deg,#d6bd89,#80613d);box-shadow:0 9px 20px #0007,inset 0 0 0 2px #e8cf97}.rule-wheel{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;transform:rotate(0deg);background:conic-gradient(from -60deg,#b7d7ac 0deg 120deg,#e9bd7e 120deg 240deg,#a3c8de 240deg 360deg);box-shadow:inset 0 0 0 2px #f4ecc3,inset 0 0 24px #23382038;transition:transform 2.8s cubic-bezier(.1,.7,.19,1);will-change:transform}.rule-wheel::before{content:"";position:absolute;inset:8px;border:1px solid #2535274d;border-radius:50%;pointer-events:none}.wheel-label{position:absolute;width:35%;transform:translate(-50%,-50%) rotate(var(--label-angle));text-align:center;color:#243b2c;font-weight:900;font-size:clamp(12px,3.3vw,16px);line-height:1.2;word-break:keep-all;text-shadow:0 1px #fff6}.wheel-label:nth-child(1){top:22%;left:50%;--label-angle:0deg}.wheel-label:nth-child(2){top:64%;left:74.25%;--label-angle:120deg}.wheel-label:nth-child(3){top:64%;left:25.75%;--label-angle:240deg;color:#1d3b54}.wheel-label strong{display:block;margin-bottom:4px;font-size:1.2em}.wheel-hub{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 33% 30%,#ffe6a9,#bb874e);border:3px double #795631;border-radius:50%;box-shadow:0 3px 7px #3027147a;display:grid;place-items:center;color:#654721;font-size:20px;font-weight:900}.wheel-pointer{position:absolute;top:-9px;left:50%;z-index:2;transform:translateX(-50%);width:29px;height:34px;filter:drop-shadow(0 2px 2px #0006);background:#f8f2d3;clip-path:polygon(0 0,100% 0,50% 100%)}.rule-feedback{background:#12251fb0;border:1px solid #58735d;border-radius:12px;padding:12px 9px;margin:0 0 12px;min-height:74px;display:grid;place-items:center;gap:4px}.rule-feedback strong{font-size:19px;color:#ffe2a9;line-height:1.15}.rule-feedback small{font-size:12px;line-height:1.35;color:#c8d7c7}.rule-options{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 11px;color:#c2d1bb;font-size:11px;margin:0 0 14px}.rule-options span{display:flex;align-items:center;gap:4px}.rule-options i{width:7px;height:7px;border-radius:2px;background:var(--opt)}.rule-card .secondary{width:100%;font-size:13px;min-height:43px}.rule-card .secondary:active{transform:translateY(1px)}
+.rule-card h2{color:#ffe6ad;font-size:25px;line-height:1.25;margin:0 0 5px}.rule-card>p{margin:0;color:#ced9c4;font-size:14px;line-height:1.45}.wheel-stage{width:min(100%,290px,46dvh);aspect-ratio:1;position:relative;margin:17px auto 13px;padding:8px;border-radius:50%;background:linear-gradient(135deg,#d6bd89,#80613d);box-shadow:0 9px 20px #0007,inset 0 0 0 2px #e8cf97}.rule-wheel{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;transform:rotate(0deg);background:conic-gradient(from -45deg,#b7d7ac 0deg 90deg,#e9bd7e 90deg 180deg,#a3c8de 180deg 270deg,#df9a89 270deg 360deg);box-shadow:inset 0 0 0 2px #f4ecc3,inset 0 0 24px #23382038;transition:transform 2.8s cubic-bezier(.1,.7,.19,1);will-change:transform}.rule-wheel::before{content:"";position:absolute;inset:8px;border:1px solid #2535274d;border-radius:50%;pointer-events:none}.wheel-label{position:absolute;width:35%;transform:translate(-50%,-50%) rotate(var(--label-angle));text-align:center;color:#243b2c;font-weight:900;font-size:clamp(12px,3.3vw,16px);line-height:1.2;word-break:keep-all;text-shadow:0 1px #fff6}.wheel-label:nth-child(1){top:22%;left:50%;--label-angle:0deg}.wheel-label:nth-child(2){top:50%;left:78%;--label-angle:90deg}.wheel-label:nth-child(3){top:78%;left:50%;--label-angle:180deg;color:#1d3b54}.wheel-label:nth-child(4){top:50%;left:22%;--label-angle:270deg;color:#582d27}.wheel-label strong{display:block;margin-bottom:4px;font-size:1.2em}.wheel-hub{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 33% 30%,#ffe6a9,#bb874e);border:3px double #795631;border-radius:50%;box-shadow:0 3px 7px #3027147a;display:grid;place-items:center;color:#654721;font-size:20px;font-weight:900}.wheel-pointer{position:absolute;top:-9px;left:50%;z-index:2;transform:translateX(-50%);width:29px;height:34px;filter:drop-shadow(0 2px 2px #0006);background:#f8f2d3;clip-path:polygon(0 0,100% 0,50% 100%)}.rule-feedback{background:#12251fb0;border:1px solid #58735d;border-radius:12px;padding:12px 9px;margin:0 0 12px;min-height:74px;display:grid;place-items:center;gap:4px}.rule-feedback strong{font-size:19px;color:#ffe2a9;line-height:1.15}.rule-feedback small{font-size:12px;line-height:1.35;color:#c8d7c7}.rule-options{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 11px;color:#c2d1bb;font-size:11px;margin:0 0 14px}.rule-options span{display:flex;align-items:center;gap:4px}.rule-options i{width:7px;height:7px;border-radius:2px;background:var(--opt)}.rule-card .secondary{width:100%;font-size:13px;min-height:43px}.rule-card .secondary:active{transform:translateY(1px)}.wheel-actions{display:flex;gap:7px}.wheel-actions button{flex:1;min-width:0}.wheel-actions button[hidden]{display:none}.wheel-actions .primary{color:#183124;font-size:13px}.rule-feedback.is-final{border-color:#ddb677;background:#324b33;box-shadow:0 0 15px #edc27b24}.rule-feedback.is-final strong{font-size:23px;color:#ffe7a8}
 @media(max-height:610px){.rule-card{padding:16px 13px 13px}.rule-card h2{font-size:21px}.wheel-stage{margin:12px auto}.rule-feedback{min-height:59px;padding:7px}.rule-options{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.rule-wheel{transition:none}}
 </style>
@@ -48,20 +48,20 @@ main{max-width:1030px;margin:0 auto;padding:24px 22px max(24px,env(safe-area-ins
 <div class="queue-head"><span>이동할 윷 선택</span><span id="throw-count"></span></div>
 <div id="pending" role="group" aria-label="이동에 사용할 윷 결과"></div>
 <div class="actions"><button class="primary" id="throw">윷 던지기</button><button class="new" id="new-piece">새 말 <span class="count" id="home-count">4개</span></button></div>
-<details class="log"><summary>게임 기록 · 규칙</summary><div class="rules"><span>도<small>1칸</small></span><span>개<small>2칸</small></span><span>걸<small>3칸</small></span><span>윷<small>4칸</small></span><span>모<small>5칸</small></span></div><div id="log" aria-live="off"></div><p class="empty">윷·모 또는 상대 말을 잡으면 한 번 더 던집니다. 같은 팀의 말은 업을 수 있습니다. 모서리와 중앙에 정확히 도착하면 다음 이동 때 지름길로 갑니다. 출발점에 돌아와 한 칸 더 가면 완주합니다. 말 4개가 모두 완주하면 다음 라운드 규칙이 룰렛으로 결정됩니다.</p></details>
+<details class="log"><summary>게임 기록 · 규칙</summary><div class="rules"><span>도<small>1칸</small></span><span>개<small>2칸</small></span><span>걸<small>3칸</small></span><span>윷<small>4칸</small></span><span>모<small>5칸</small></span></div><div id="log" aria-live="off"></div><p class="empty">윷·모 또는 상대 말을 잡으면 한 번 더 던집니다. 같은 팀의 말은 업을 수 있습니다. 모서리와 중앙에 정확히 도착하면 다음 이동 때 지름길로 갑니다. 출발점에 돌아와 한 칸 더 가면 완주합니다. 말 4개가 모두 완주하면 해당 팀의 룰렛을 돌립니다. 초기화 효과는 완주한 팀에만 적용되고, 게임끝이 나오면 해당 팀이 승리합니다.</p></details>
 </section>
 </div>
 </div>
 <div class="rule-overlay" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
   <div class="rule-card">
     <h2 id="win-title">모두 완주!</h2>
-    <p>다음 라운드 규칙을 정합니다.</p>
+    <p id="wheel-intro">룰렛 효과는 돌린 팀에게만 적용됩니다.</p>
     <div class="wheel-stage" aria-hidden="true"><div class="wheel-pointer"></div><div class="rule-wheel" id="rule-wheel">
-      <div class="wheel-label">처음부터</div><div class="wheel-label">다시 한번</div><div class="wheel-label">랜덤 말<br>갯수 초기화</div><div class="wheel-hub">윷</div>
+      <div class="wheel-label">처음부터</div><div class="wheel-label">다시 한번</div><div class="wheel-label">랜덤 말<br>갯수 초기화</div><div class="wheel-label">게임끝</div><div class="wheel-hub">윷</div>
     </div></div>
-    <div class="rule-feedback" role="status" aria-live="polite"><strong id="wheel-result">룰렛 준비 중…</strong><small id="wheel-detail">잠시만 기다려 주세요.</small></div>
-    <div class="rule-options" aria-label="룰렛 항목"><span><i style="--opt:#b7d7ac"></i>처음부터</span><span><i style="--opt:#e9bd7e"></i>다시 한번</span><span><i style="--opt:#a3c8de"></i>랜덤 말 갯수 초기화</span></div>
-    <button class="secondary" id="wheel-exit">새 게임</button>
+    <div class="rule-feedback" id="wheel-feedback" role="status" aria-live="polite"><strong id="wheel-result">룰렛 준비 중…</strong><small id="wheel-detail">잠시만 기다려 주세요.</small></div>
+    <div class="rule-options" aria-label="룰렛 항목"><span><i style="--opt:#b7d7ac"></i>처음부터</span><span><i style="--opt:#e9bd7e"></i>다시 한번</span><span><i style="--opt:#a3c8de"></i>랜덤 말 갯수 초기화</span><span><i style="--opt:#df9a89"></i>게임끝</span></div>
+    <div class="wheel-actions"><button class="secondary" id="wheel-close" hidden>게임판 보기</button><button class="secondary" id="wheel-exit">새 게임</button></div>
   </div>
 </div>
 </main>
@@ -73,7 +73,7 @@ for(let i=0;i<20;i++){let s=Math.floor(i/5),k=i%5;pts["o"+i]=[[350,350-60*k],[35
 Object.assign(pts,{a1:[290,110],a2:[245,155],c:[200,200],a4:[155,245],a5:[110,290],b1:[110,110],b2:[155,155],b4:[245,245],b5:[290,290]});
 const colors=["#db6955","#6ca9e0"],labels=["","도","개","걸","윷","모"],corners=new Set(["o0","o5","o10","o15","c"]);
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-let teams,turn,queue,throws,winner,logs,selected=0,mode="ai",busy=false,epoch=0,muted=false,ctx,aiTimer=null,travel=null,impact=null,difficulty="standard",wheelTimer=null,wheelAngle=0,wheelSpinning=false;
+let teams,turn,queue,throws,winner,logs,selected=0,mode="ai",busy=false,epoch=0,muted=false,ctx,aiTimer=null,travel=null,impact=null,difficulty="standard",wheelTimer=null,wheelAngle=0,wheelSpinning=false,gameEnded=false;
 const sources=new Set();
 function names(){return mode==="ai"?["나 (홍팀)","AI (청팀)"]:["홍팀","청팀"]}
 function isAI(){return mode==="ai"&&turn===1}
@@ -90,65 +90,83 @@ function showSticks(bits=[false,false,false,false],flying=false){
 }
 function stopSounds(){for(const src of sources){try{src.stop()}catch{}}sources.clear()}
 function setResult(s,big=false,pop=false,note=""){const el=$("result");el.textContent=s;$("result-note").textContent=note;el.classList.remove("pop","big");if(big)el.classList.add("big");if(pop){void el.offsetWidth;el.classList.add("pop")}}
-function reset(nextMode=mode){epoch++;clearTimeout(aiTimer);aiTimer=null;cancelWheel();stopSounds();mode=nextMode;busy=false;travel=null;impact=null;teams=Array.from({length:2},()=>Array.from({length:4},()=>({pos:"home",route:"",done:false})));turn=0;queue=[];selected=0;throws=1;winner=null;logs=[];setResult("준비!",false,false,"윷을 던져 시작하세요");showSticks();render()}
-const wheelRules=["처음부터","다시 한번","랜덤 말 갯수 초기화"];
+function reset(nextMode=mode){epoch++;clearTimeout(aiTimer);aiTimer=null;cancelWheel();gameEnded=false;stopSounds();mode=nextMode;busy=false;travel=null;impact=null;teams=Array.from({length:2},()=>Array.from({length:4},()=>({pos:"home",route:"",done:false})));turn=0;queue=[];selected=0;throws=1;winner=null;logs=[];setResult("준비!",false,false,"윷을 던져 시작하세요");showSticks();render()}
+const wheelRules=["처음부터","다시 한번","랜덤 말 갯수 초기화","게임끝"];
 function cancelWheel(){
   clearTimeout(wheelTimer);wheelTimer=null;wheelAngle=0;wheelSpinning=false;
-  $("win").hidden=true;$("game-content").inert=false;
+  $("win").hidden=true;$("game-content").inert=false;$("wheel-close").hidden=true;$("wheel-feedback").classList.remove("is-final");
   const wheel=$("rule-wheel");wheel.style.transition="none";wheel.style.transform="rotate(0deg)";
 }
 function wheelAfter(fn,delay,token=epoch){
   clearTimeout(wheelTimer);
-  wheelTimer=setTimeout(()=>{wheelTimer=null;if(token===epoch&&winner!==null)fn()},delay);
+  wheelTimer=setTimeout(()=>{wheelTimer=null;if(token===epoch&&winner!==null&&!gameEnded)fn()},delay);
 }
 function beginWheel(actor){
-  winner=actor;queue=[];selected=0;throws=0;busy=false;
+  winner=actor;gameEnded=false;queue=[];selected=0;throws=0;busy=false;
   setResult("모두 완주!",true,true,"다음 라운드 규칙 선택");
   note(names()[actor]+" · 4개 완주 · 룰렛");
   $("win-title").textContent=names()[actor]+" · 모두 완주!";
-  $("wheel-result").textContent="룰렛 준비 중…";$("wheel-detail").textContent="다음 라운드 규칙을 정합니다.";
+  $("wheel-intro").textContent="룰렛 효과는 돌린 팀에게만 적용됩니다.";$("wheel-close").hidden=true;$("wheel-feedback").classList.remove("is-final");$("wheel-result").textContent="룰렛 준비 중…";$("wheel-detail").textContent=names()[actor]+"의 다음 규칙을 정합니다.";
   $("game-content").inert=true;$("win").hidden=false;
   if(typeof $("wheel-exit").focus==="function")$("wheel-exit").focus();
   wheelAfter(spinWheel,reduced()?1:350)
 }
 function spinWheel(){
-  if(winner===null||wheelSpinning)return;
+  if(winner===null||gameEnded||wheelSpinning)return;
   wheelSpinning=true;
   const token=epoch,index=Math.floor(Math.random()*wheelRules.length);
-  // The sector centers are 0°, 120°, 240°. Rotate the chosen center to the pointer.
-  const target=(360-index*120)%360,offset=(target-(wheelAngle%360)+360)%360;
+  // Four sector centers are 0°, 90°, 180°, 270°. Rotate the selected sector to the pointer.
+  const target=(360-index*(360/wheelRules.length))%360,offset=(target-(wheelAngle%360)+360)%360;
   const wheel=$("rule-wheel");
   wheel.style.transition="none";wheel.style.transform="rotate("+wheelAngle+"deg)";
   void wheel.offsetWidth;
   wheelAngle+=1080+offset;
   wheel.style.transition=reduced()?"none":"transform 2.8s cubic-bezier(.1,.7,.19,1)";
   wheel.style.transform="rotate("+wheelAngle+"deg)";
-  $("wheel-result").textContent="룰렛 회전 중…";$("wheel-detail").textContent="3개 규칙 중 하나를 선택합니다.";
+  $("wheel-result").textContent="룰렛 회전 중…";$("wheel-detail").textContent="4개 규칙 중 하나를 선택합니다.";
   wheelAfter(()=>showWheelOutcome(index),reduced()?1:2920,token)
 }
 function showWheelOutcome(index){
+  if(winner===null||gameEnded)return;
   wheelSpinning=false;const actor=winner,token=epoch;
   $("wheel-result").textContent=wheelRules[index];
   knock(0,.18,580);
   if(index===0){
-    $("wheel-detail").textContent="두 팀의 말과 진행 상황이 모두 초기화됩니다.";
-    wheelAfter(()=>{reset();note("룰렛 · 처음부터");render()},1800,token);
+    $("wheel-detail").textContent=names()[actor]+"의 말 4개만 초기화됩니다.";
+    wheelAfter(()=>restartPieces(actor,4,"처음부터"),1800,token);
   }else if(index===1){
-    $("wheel-detail").textContent="룰렛을 한 번 더 돌립니다.";
-    note("룰렛 · 다시 한번");
+    $("wheel-detail").textContent=names()[actor]+"이 룰렛을 한 번 더 돌립니다.";
+    note(names()[actor]+" · 룰렛 · 다시 한번");
     wheelAfter(spinWheel,1450,token);
-  }else{
+  }else if(index===2){
     const count=1+Math.floor(Math.random()*4);
     $("wheel-detail").textContent=names()[actor]+"의 완주한 말 "+count+"개를 출발점으로 되돌립니다.";
-    wheelAfter(()=>restartPieces(actor,count),2100,token);
+    wheelAfter(()=>restartPieces(actor,count,"랜덤 초기화"),2100,token);
+  }else if(index===3){
+    endGame(actor);
   }
 }
-function restartPieces(actor,count){
-  if(winner!==actor||count<1||count>4)return;
+function restartPieces(actor,count,rule="랜덤 초기화"){
+  if(winner!==actor||gameEnded||!Number.isInteger(count)||count<1||count>4)return;
+  // Only the team that completed all four pieces is affected.
   const completed=teams[actor].filter(p=>p.done);
+  if(completed.length!==4)return;
   for(const p of completed.slice(0,count))Object.assign(p,{pos:"home",route:"",done:false});
   cancelWheel();winner=null;turn=actor;queue=[];selected=0;throws=1;busy=false;travel=null;impact=null;
-  setResult("다시 출발!",true,true,count+"개 초기화");note("룰렛 · "+names()[actor]+" 말 "+count+"개 초기화");showSticks();render()
+  setResult("다시 출발!",true,true,count+"개 초기화");note("룰렛 · "+names()[actor]+" · "+rule+" ("+count+"개)");showSticks();render()
+}
+function endGame(actor){
+  if(winner!==actor||gameEnded)return;
+  clearTimeout(wheelTimer);wheelTimer=null;clearTimeout(aiTimer);aiTimer=null;
+  gameEnded=true;wheelSpinning=false;busy=false;queue=[];throws=0;travel=null;impact=null;
+  setResult("게임끝!",true,true,names()[actor]+" 승리!");
+  note("룰렛 · 게임끝 · "+names()[actor]+" 승리!");
+  $("win-title").textContent=names()[actor]+" 승리!";
+  $("wheel-intro").textContent="게임이 종료되었습니다.";
+  $("wheel-result").textContent="게임끝";
+  $("wheel-detail").textContent="말 4개를 모두 완주한 "+names()[actor]+" 승리!";
+  $("wheel-feedback").classList.add("is-final");$("wheel-close").hidden=false;
+  render()
 }
 function move(p,n){let pos=p.pos,r=p.route,path=[];
   if(pos==="o5")r="a";else if(pos==="o10"||pos==="c")r="b";
@@ -243,11 +261,11 @@ function renderBoard(){
 function render(){
   const ns=names(),home=countHome(turn),can=humanCanMove();$("difficulty-wrap").hidden=mode!=="ai";$("throw-count").textContent=throws?("던지기 "+throws+"회"):"";
   $("ai-mode").setAttribute("aria-pressed",String(mode==="ai"));$("local-mode").setAttribute("aria-pressed",String(mode==="local"));
-  $("scores").innerHTML=teams.map((t,j)=>{const h=countHome(j),f=t.filter(p=>p.done).length,active=(winner===null?turn:winner)===j;return '<div class="score '+(active?"active":"")+'" style="--team:'+colors[j]+'"><div class="team-name"><i class="team-dot"></i>'+ns[j]+(active?'<span class="active-label">'+(winner===null?"진행 중":"완주")+'</span>':"")+'</div><span class="score-num">'+f+' <small>/ 4</small></span><div class="score-sub"><span>대기 <b>'+h+'</b> · 이동 <b>'+(4-h-f)+'</b></span><span class="progress" aria-label="완주 '+f+'개">'+Array.from({length:4},(_,i)=>'<i class="'+(i<f?"finished":i<4-h?"playing":"")+'"></i>').join("")+'</span></div></div>'}).join("");
-  $("turn").textContent=winner!==null?ns[winner]+" 모두 완주!":ns[turn]+" 차례";$("turn").style.color=colors[winner??turn];
+  $("scores").innerHTML=teams.map((t,j)=>{const h=countHome(j),f=t.filter(p=>p.done).length,active=(winner===null?turn:winner)===j;return '<div class="score '+(active?"active":"")+'" style="--team:'+colors[j]+'"><div class="team-name"><i class="team-dot"></i>'+ns[j]+(active?'<span class="active-label">'+(winner===null?"진행 중":gameEnded?"승리":"완주")+'</span>':"")+'</div><span class="score-num">'+f+' <small>/ 4</small></span><div class="score-sub"><span>대기 <b>'+h+'</b> · 이동 <b>'+(4-h-f)+'</b></span><span class="progress" aria-label="완주 '+f+'개">'+Array.from({length:4},(_,i)=>'<i class="'+(i<f?"finished":i<4-h?"playing":"")+'"></i>').join("")+'</span></div></div>'}).join("");
+  $("turn").textContent=winner!==null?ns[winner]+(gameEnded?" 승리!":" 모두 완주!"):ns[turn]+" 차례";$("turn").style.color=colors[winner??turn];
   $("throw").disabled=busy||isAI()||winner!==null||throws===0;$("new-piece").disabled=!can||home===0;
   $("home-count").textContent=home+"개";$("throw").textContent=throws>1?"윷 던지기 ("+throws+")":"윷 던지기";
-  $("status").textContent=winner!==null?"룰렛으로 다음 라운드 규칙을 정합니다.":busy?(travel?"말 이동 중…":"윷을 던지는 중…"):isAI()?"AI가 다음 수를 생각하고 있어요…":queue.length?"새 말 또는 게임판의 말을 눌러 이동하세요.":"윷을 던져 시작하세요.";
+  $("status").textContent=winner!==null?(gameEnded?"게임 종료 · 새 게임으로 다시 시작하세요.":"룰렛으로 다음 라운드 규칙을 정합니다."):busy?(travel?"말 이동 중…":"윷을 던지는 중…"):isAI()?"AI가 다음 수를 생각하고 있어요…":queue.length?"새 말 또는 게임판의 말을 눌러 이동하세요.":"윷을 던져 시작하세요.";
   $("pending").innerHTML=(queue.length?queue.map((v,i)=>'<button class="chip" data-index="'+i+'" aria-pressed="'+(i===selected)+'" '+(!can?"disabled":"")+'>'+labels[v]+' '+v+'칸</button>').join(""):'<span class="empty">아직 없어요</span>');
   $("log").innerHTML=logs.length?logs.map(s=>"<div>"+s+"</div>").join(""):"아직 게임 기록이 없어요.";
   renderBoard();scheduleAI()
@@ -258,7 +276,7 @@ $("pending").addEventListener("click",e=>{const b=e.target.closest("[data-index]
 $("throw").onclick=()=>roll();$("new-piece").onclick=()=>play("home");$("reset").onclick=()=>reset();$("ai-mode").onclick=()=>{if(mode!=="ai")reset("ai")};$("local-mode").onclick=()=>{if(mode!=="local")reset("local")};
 $("sound").onclick=()=>{muted=!muted;const b=$("sound");b.textContent=muted?"🔇 소리":"🔊 소리";b.setAttribute("aria-pressed",String(!muted));b.setAttribute("aria-label",muted?"효과음 꺼짐":"효과음 켜짐");if(muted)stopSounds();else{audio();knock()}};
 $("difficulty").onchange=()=>{difficulty=$("difficulty").value==="easy"?"easy":"standard";scheduleAI()};
-$("wheel-exit").onclick=()=>reset();
+$("wheel-exit").onclick=()=>reset();$("wheel-close").onclick=()=>{if(gameEnded){cancelWheel();if(typeof $("reset").focus==="function")$("reset").focus()}};
 reset();
 </script>
 </body>
