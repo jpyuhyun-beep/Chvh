@@ -166,7 +166,7 @@ main{max-width:1030px;margin:0 auto;padding:24px 22px max(24px,env(safe-area-ins
 <div class="scores" id="scores"></div>
 <div class="layout">
 <section class="board-wrap" aria-label="윷놀이판">
-<div class="board-heading"><span id="turn" aria-live="polite">내 차례</span><span id="ability-trigger" title="4개 완주가 아닌 말 이동 후, 미획득 능력이 있을 때 발동하는 확률">능력 발동 16%</span></div>
+<div class="board-heading"><span id="turn" aria-live="polite">내 차례</span><span id="ability-trigger" title="이번 이동에 적용되는 능력 룰렛 발동 확률 (이동마다 변경)">능력 발동 —</span></div>
 <div class="board-slot"><div class="board-frame"><svg id="board" viewBox="18 18 364 371" role="group" aria-label="윷놀이판, 이동할 말을 터치하세요"></svg></div></div>
 <p class="board-tip">테두리가 빛나는 말을 눌러 이동</p>
 </section>
@@ -189,7 +189,7 @@ main{max-width:1030px;margin:0 auto;padding:24px 22px max(24px,env(safe-area-ins
     </div>
     <div class="info-body">
       <section id="owned-section"><h3 class="guide-heading">팀별 보유 능력</h3><div id="ability-chips" class="owned-list"></div></section>
-      <section id="effects-section" hidden><h3 class="guide-heading">지속형 능력 · 일반 9개 + 숨겨진 1개</h3><p class="guide-note" id="ability-trigger-guide">완주가 아닌 말 이동 후, 미획득 능력이 있으면 16% 확률로 발동합니다. 각 카드의 확률은 발동할 때마다 새로 결정됩니다.</p><p class="guide-note">획득한 능력은 경기 종료까지 유지됩니다. 이미 획득한 능력은 다시 나오지 않으며 꽝은 아무 효과가 없습니다.</p><div id="ability-guide" class="guide-list"></div><h3 class="guide-heading">숨겨진 능력</h3><div id="secret-guide" class="guide-list"></div><p class="guide-note">일반 능력 9개를 모두 획득한 팀만 마지막 숨겨진 능력을 뽑을 수 있습니다.</p><h3 class="guide-heading">완주 룰렛 · 10개</h3><p class="guide-note">말 4개를 완주하면 발동합니다. 효과는 해당 팀에만 적용되며, 효과 적용 후 다음 팀 차례로 넘어갑니다.</p><div id="finish-guide" class="guide-list"></div></section>
+      <section id="effects-section" hidden><h3 class="guide-heading">지속형 능력 · 일반 9개 + 숨겨진 1개</h3><p class="guide-note" id="ability-trigger-guide">말 이동마다 능력 룰렛 발동 확률이 8~24% 범위에서 변경됩니다. 각 카드의 확률도 룰렛마다 새로 결정됩니다.</p><p class="guide-note">획득한 능력은 경기 종료까지 유지됩니다. 이미 획득한 능력은 다시 나오지 않으며 꽝은 아무 효과가 없습니다.</p><div id="ability-guide" class="guide-list"></div><h3 class="guide-heading">숨겨진 능력</h3><div id="secret-guide" class="guide-list"></div><p class="guide-note">일반 능력 9개를 모두 획득한 팀만 마지막 숨겨진 능력을 뽑을 수 있습니다.</p><h3 class="guide-heading">완주 룰렛 · 10개</h3><p class="guide-note">말 4개를 완주하면 발동합니다. 효과는 해당 팀에만 적용되며, 효과 적용 후 다음 팀 차례로 넘어갑니다.</p><div id="finish-guide" class="guide-list"></div></section>
       <section id="record-section" hidden><details class="log" open><summary>게임 기록 · 규칙</summary><div class="rules"><span>도<small>1칸</small></span><span>개<small>2칸</small></span><span>걸<small>3칸</small></span><span>윷<small>4칸</small></span><span>모<small>5칸</small></span></div><div id="log" aria-live="off"></div><p class="empty">윷·모 또는 상대 말을 잡으면 한 번 더 던집니다. 같은 팀의 말은 업을 수 있습니다. 모서리와 중앙에 정확히 도착하면 다음 이동 때 지름길로 갑니다. 출발점에 돌아와 한 칸 더 가면 완주합니다. 말 4개가 모두 완주하면 해당 팀의 룰렛을 돌립니다. 특수 효과는 완주한 팀에만 적용되며 효과 적용 뒤 다음 팀 차례로 넘어갑니다. 마지막 도전은 말 4개 초기화 후 모두 다시 완주하면 룰렛 없이 순위를 확정합니다. 게임끝 또는 마지막 도전 성공 시 남은 팀이 계속 대전합니다. 마지막 팀은 최종 순위로 자동 확정됩니다. 보호막은 처음 잡힐 때 가까운 빈 칸으로 피신합니다. 말을 이동하면 가끔 능력 룰렛이 발동하며, 획득한 능력은 경기 종료까지 지속됩니다.</p></details></section>
     </div>
   </section>
@@ -216,7 +216,17 @@ Object.assign(pts,{a1:[290,110],a2:[245,155],c:[200,200],a4:[155,245],a5:[110,29
 const colors=["#db6955","#6ca9e0","#8bc687","#c59cde"],labels={"-1":"빽도",1:"도",2:"개",3:"걸",4:"윷",5:"모"},corners=new Set(["o0","o5","o10","o15","c"]);
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 let teams,powers,abilities,guardReady,deferredBonus,turn,queue,throws,winner,logs,selected=0,mode="ai",busy=false,epoch=0,muted=false,ctx,aiTimer=null,travel=null,impact=null,wheelTimer=null,wheelIndex=0,trackPosition=4,wheelSpinning=false,gameEnded=false,screen="home",playerCount=2,setupMode="ai",setupCount=2,abilityActor=null,wheelKind="finish",wheelItems=[],trackLength=0,endTimer=null,moveCount=0,rankings=[],autoRanked=null,infoOrigin=null,infoSection="owned";
-const GAME_CONFIG={abilityChance:.16};
+// A null override enables the normal, changing trigger chance.
+const GAME_CONFIG={abilityChance:null,abilityChanceMin:8,abilityChanceMax:24};
+let triggerValue=null; // Integer percent displayed for the next move.
+function refreshAbilityChance(){
+  const min=GAME_CONFIG.abilityChanceMin,max=GAME_CONFIG.abilityChanceMax;
+  const excludePrevious=Number.isInteger(triggerValue)&&triggerValue>=min&&triggerValue<=max&&min<max;
+  let next=min+Math.floor(Math.random()*(max-min+1-(excludePrevious?1:0)));
+  if(excludePrevious&&next>=triggerValue)next++;
+  triggerValue=next;
+}
+function currentAbilityChance(){return GAME_CONFIG.abilityChance??(triggerValue??16)/100}
 const sources=new Set();
 const teamNames=["홍팀","청팀","녹팀","보라팀"];
 function shortName(j){return mode==="ai"?(j===0?"나":"봇 "+j):teamNames[j]}
@@ -325,7 +335,7 @@ function reset(nextMode=mode,count=playerCount){
   stopMatch();configureWheel("finish",finishItems);gameEnded=false;mode=nextMode==="local"?"local":"ai";playerCount=[2,3,4].includes(count)?count:2;
   teams=Array.from({length:playerCount},()=>Array.from({length:4},()=>({pos:"home",route:"",done:false,trail:[{pos:"home",route:""}]})));
   powers=Array.from({length:playerCount},emptyPower);abilities=Array.from({length:playerCount},emptyAbilities);guardReady=Array(playerCount).fill(false);deferredBonus=Array.from({length:playerCount},()=>[]);
-  turn=0;queue=[];selected=0;throws=1;winner=null;logs=[];moveCount=0;rankings=[];autoRanked=null;showScreen("game");
+  turn=0;queue=[];selected=0;throws=1;winner=null;logs=[];moveCount=0;rankings=[];autoRanked=null;triggerValue=null;refreshAbilityChance();showScreen("game");
   $("match-info").textContent=(mode==="ai"?"봇 대전":"친구 대전")+" · "+playerCount+"인";
   $("scores").classList.remove("multi");if(playerCount>2)$("scores").classList.add("multi");$("scores").style.setProperty?.("--players",String(playerCount));
   setResult("준비!",false,false,"윷을 던져 시작하세요");showSticks();render()
@@ -368,7 +378,7 @@ function powerLabel(actor){const p=powers[actor];return p.double?"이동 ×2 (1�
 
 const trackRepetitions=8;
 const WHEEL_ODDS_TOTAL=1000; // Integer tenths of a percent; exactly 100.0% in total.
-function triggerPercent(){return +(GAME_CONFIG.abilityChance*100).toFixed(1)+"%"}
+function triggerPercent(value=currentAbilityChance()){return +(value*100).toFixed(1)+"%"}
 function oddsLabel(units){return (units/10).toFixed(1)+"%"}
 // Largest remainder rounding preserves the exact total and uses the same units for display and selection.
 function distributeOdds(items,variable){
@@ -390,7 +400,7 @@ function guideMarkup(items){
   return items.map(item=>'<div class="guide-item"><span class="guide-swatch" style="--swatch:'+item.color+'"></span><div><strong>'+item.name+'</strong><p>'+item.detail+'</p></div></div>').join("");
 }
 function buildGuide(){
-  $("ability-trigger-guide").textContent="완주가 아닌 말 이동 후, 미획득 능력이 있으면 "+triggerPercent()+" 확률로 발동합니다. 각 카드의 확률은 발동할 때마다 새로 결정됩니다.";
+  $("ability-trigger-guide").textContent="마지막 말의 완주를 제외하고, 미획득 능력이 있으면 말 이동 후 "+GAME_CONFIG.abilityChanceMin+"~"+GAME_CONFIG.abilityChanceMax+"% 사이의 확률로 발동합니다. 이동할 때마다 다음 확률이 변경되며 게임판에 표시됩니다. 각 카드의 확률도 룰렛마다 새로 결정됩니다.";
   $("ability-guide").innerHTML=guideMarkup(abilityRules);$("finish-guide").innerHTML=guideMarkup(finishItems);
   const reveal=screen==="game"&&abilities?.some((_,j)=>abilities[j][secretAbility.id]);
   $("secret-guide").innerHTML=guideMarkup([reveal?secretAbility:{name:"??? · 잠겨 있음",color:"#aeb6b0",detail:"일반 능력 9개를 모두 모으면 해당 팀의 능력 룰렛에 등장합니다."}]);
@@ -446,10 +456,10 @@ function beginWheel(actor){
   if(typeof $("win").focus==="function")$("win").focus();
   wheelAfter(spinWheel,reduced()?1:350)
 }
-function beginAbilityWheel(actor){
+function beginAbilityWheel(actor,activationChance=currentAbilityChance()){
   if(rankOf(actor))return false;const remaining=eligibleAbilityItems(actor);if(!remaining.length)return false;
   closeInfo();abilityActor=actor;busy=true;configureWheel("ability",remaining);clearTimeout(aiTimer);aiTimer=null;
-  $("win-title").textContent=names()[actor]+" · 능력 룰렛";$("wheel-intro").textContent=(normalCount(actor)===abilityRules.length?"최종 숨겨진 능력이 열렸습니다!":"일반 능력 "+normalCount(actor)+"/"+abilityRules.length)+" · 이번 꽝 합계 "+oddsLabel(wheelItems.filter(item=>item.blank).reduce((sum,item)=>sum+item.odds,0));
+  $("win-title").textContent=names()[actor]+" · 능력 룰렛";$("wheel-intro").textContent=(normalCount(actor)===abilityRules.length?"최종 숨겨진 능력이 열렸습니다!":"일반 능력 "+normalCount(actor)+"/"+abilityRules.length)+" · 발동 확률 "+triggerPercent(activationChance)+" · 꽝 합계 "+oddsLabel(wheelItems.filter(item=>item.blank).reduce((sum,item)=>sum+item.odds,0));
   $("wheel-result").textContent="능력 선택 중…";$("wheel-detail").textContent="이번에 정해진 확률에 따라 카드 하나가 선택됩니다.";
   $("wheel-feedback").classList.remove("is-final");$("wheel-stage").hidden=false;$("wheel-options").hidden=false;
   $("game-content").inert=true;$("win").hidden=false;if(typeof $("win").focus==="function")$("win").focus();note(names()[actor]+" · 능력 룰렛 발동");render();
@@ -633,7 +643,7 @@ function bestAI(){let best=null;for(let index=0;index<queue.length;index++)for(c
 function play(pos,index=selected,ai=false){
   if(screen!=="game"||busy||rankOf(turn)||winner!==null||ai!==isAI()||!Number.isInteger(index)||index<0||index>=queue.length)return;
   const group=groupFor(turn,pos);if(!group.length||!legalChoices(turn,queue[index]).includes(pos))return;
-  const n=queue[index],actor=turn,token=epoch,amount=moveAmount(actor,n,pos),doubleUsed=amount>0&&powers[actor].double,dest=move(group[0],amount);if(doubleUsed)powers[actor].double=false;
+  const n=queue[index],actor=turn,token=epoch,activationChance=currentAbilityChance(),amount=moveAmount(actor,n,pos),doubleUsed=amount>0&&powers[actor].double,dest=move(group[0],amount);if(doubleUsed)powers[actor].double=false;
   queue.splice(index,1);selected=Math.max(0,Math.min(selected,queue.length-1));busy=true;impact=null;travel={group,team:actor,pos:pos==="home"?"o0":pos,prev:null};audio();render();
   const steps=dest.path.slice(),delay=reduced()?1:170;
   function step(){
@@ -662,8 +672,12 @@ function play(pos,index=selected,ai=false){
     }
     note(names()[actor]+" · "+labels[n]+(doubleUsed?" ×2":"")+" 이동"+(event?" · "+event:""));if(event)setResult(event,true,true,bonusReason);else setResult(labels[n]+(doubleUsed?" ×2":"")+" 이동",false,true,amountLabel(amount)+" 이동");
     busy=false;
-    if(teams[actor].every(q=>q.done)){if(powers[actor].final)endGame(actor,true);else beginWheel(actor)}
-    else if(eligibleAbilityItems(actor).length&&Math.random()<GAME_CONFIG.abilityChance){beginAbilityWheel(actor)}
+    const allDone=teams[actor].every(q=>q.done);
+    const trigger=!allDone&&eligibleAbilityItems(actor).length>0&&Math.random()<activationChance;
+    // Decide the completed move using its previously displayed chance, then generate the next.
+    refreshAbilityChance();
+    if(allDone){if(powers[actor].final)endGame(actor,true);else beginWheel(actor)}
+    else if(trigger){beginAbilityWheel(actor,activationChance)}
     if(!busy)advance();if(impact){const effect=impact;setTimeout(()=>{if(epoch===token&&impact===effect){impact=null;renderBoard()}},650)}
   }
   setTimeout(step,delay);
